@@ -1,0 +1,69 @@
+Stack Technique:
+
+Python
+SQL
+Git
+DBT
+s3
+Scalway
+Bases de données en fonction des projets
+
+ETAPE D'UN PROJET DATA - Data ingénieur
+
+                ┌────────────────────────────┐
+                │   1. Ingestion / Staging   │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  2. Nettoyage / Bronze     │
+                │  (normalisation minimale)  │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  3. Silver (modèles prêts  │
+                │     pour les analysts)     │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  4. Gold (tables métiers,  │
+                │     KPIs, vues finales)    │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  5. Qualité & Tests        │
+                │     (monitoring, alertes)  │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  6. Orchestration          │
+                │     (Airflow, Dagster…)    │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  7. Documentation &        │
+                │     Gouvernance            │
+                └──────────────┬─────────────┘
+                               │
+                               ▼
+                ┌────────────────────────────┐
+                │  8. Support aux Analysts   │
+                │     & optimisation         │
+                └────────────────────────────┘
+
+Description sur le cv
+
+Développement d'une infrastructure de données composée d'un espace de stockage et d'une base de données
+pour les statisticiens et les développeurs web afin de construire des visualisations		
+Pipeline de données (end-to-end)
+- Ingestion et staging de données brutes (CSV, Excel) dans une base de données
+- Normalisation et nettoyage (modèles bronze) : harmonisation de schémas, typage, renommage, gestion des valeurs manquantes
+- Modélisation analytique (silver) : fusion multi‑annuelle, gestion de la temporalité, structuration pour les data analysts
+- Préparation des tables métiers (gold) pour les dashboards et analyses
+- Mise en place de tests de qualité (dbt tests) et documentation technique
+- Support aux data analysts : correction de modèles, ajout de colonnes, optimisation des requêtes
