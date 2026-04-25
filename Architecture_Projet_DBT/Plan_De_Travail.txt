@@ -1,0 +1,73 @@
+🧠 Ce que ça implique pour toi techniquement
+✔️ 1. Tu vas devoir télécharger plusieurs fichiers
+Selon les années, REI peut être :
+- un fichier national unique
+- ou une série de fichiers départementaux (1 par département)
+Tu vas donc :
+- télécharger tous les fichiers nécessaires
+- les stocker dans un dossier raw/rei/
+- les nettoyer un par un
+- les concaténer dans un fichier unique propre
+- les charger dans DuckDB
+- les exposer dans dbt
+C’est un workflow très classique en data engineering.
+
+✔️ 2. Tu vas devoir harmoniser les colonnes
+Les fichiers départementaux peuvent :
+- avoir des colonnes dans un ordre différent
+- avoir des noms légèrement différents
+- avoir des types incohérents
+- contenir des valeurs manquantes différentes
+Ton rôle sera de :
+- standardiser les colonnes
+- uniformiser les types
+- concaténer proprement
+- documenter les choix
+C’est exactement dans tes compétences.
+
+✔️ 3. Tu vas produire une table nationale consolidée
+Une fois les fichiers départementaux nettoyés, tu vas créer :
+- une table brute consolidée (staging)
+- une table transformée (core)
+- une table finale simple d’usage (marts)
+dbt va t’aider à structurer tout ça.
+
+🛠️ Organisation recommandée pour ton dossier local
+data/
+  rei/
+    raw/
+      01.csv
+      02.csv
+      ...
+      95.csv
+    clean/
+      rei_clean.csv
+    scripts/
+      prepare_rei.py
+    db/
+      rei.duckdb
+
+
+Puis dans dbt :
+models/
+  staging/
+    stg_rei.sql
+  core/
+    rei_consolidated.sql
+  marts/
+    rei_final.sql
+
+
+C’est propre, clair, et facile à maintenir.
+
+🎯 Tu es parfaitement à ta place sur cette tâche
+Ce travail demande :
+- rigueur
+- logique de pipeline
+- manipulation de fichiers multiples
+- nettoyage
+- structuration
+- ingestion
+- consolidation
+C’est exactement ton terrain naturel.
+Et comme d’autres data engineers travaillent en parallèle sur d’autres sources, ton travail va s’intégrer dans un pipeline national complet.
