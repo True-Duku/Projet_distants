@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace      # Supprime les espaces inutiles en fin de ligne
+      - id: end-of-file-fixer        # Assure qu'un fichier finit par une ligne vide
+      - id: check-yaml               # Vérifie la syntaxe des fichiers .yml
+      - id: check-added-large-files  # Empêche d'envoyer de gros fichiers par erreur (ex: un CSV de 500Mo)
+
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 2.3.5
+    hooks:
+      - id: sqlfluff-lint            # Vérifie le style SQL (Linter)
+        additional_dependencies: ['sqlfluff-dialect-duckdb'] # Adaptable à ton dialecte
+      - id: sqlfluff-fix             # Tente de corriger automatiquement les erreurs de style SQL
+
+  - repo: https://github.com/psf/black
+    rev: 23.12.1
+    hooks:
+      - id: black                    # Formate automatiquement ton code Python (si tu as des scripts d'ingestion)
+
+  - repo: local
+    hooks:
+      - id: dbt-parse
+        name: dbt parse
+        entry: dbt parse             # Vérifie que le projet dbt compile sans erreur de syntaxe Jinja
+        language: system
+        pass_filenames: false
