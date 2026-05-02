@@ -1,0 +1,17 @@
+# Ce fichier reste généralement sur le serveur de CI/CD ou de déploiement
+mon_entreprise_data:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "/tmp/dbt_dev.duckdb"
+      threads: 4
+    
+    prod:
+      type: duckdb
+      # En prod, le chemin est souvent fixe sur un volume persistant
+      path: "{{ env_var('DBT_PROD_PATH', '/data/prod/final_warehouse.duckdb') }}"
+      threads: 8
+      # On peut ajouter des configurations de lecture seule pour la sécurité
+      settings:
+        custom_extension_repository: "http://extensions.duckdb.org"
