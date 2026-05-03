@@ -1,3 +1,46 @@
 [sqlfluff]
-dialect = duckdb  # ou snowflake, postgres, etc.
+# Le dialecte dépend de ta base (duckdb, snowflake, postgres, bigquery)
+dialect = duckdb
+# Utiliser le templater dbt permet à sqlfluff de comprendre le Jinja (ref, source, etc.)
 templater = dbt
+# Longueur de ligne maximale (standard pro : entre 80 et 120)
+max_line_length = 100
+# On ignore les dossiers de compilation d'artefacts
+exclude_path = target/, dbt_packages/, logs/
+
+[sqlfluff:templater:dbt]
+# Chemin vers ton projet dbt pour que sqlfluff puisse compiler les refs
+project_dir = ./
+
+[sqlfluff:indentation]
+# Standard de l'industrie : 4 espaces (jamais de tabulations)
+indent_unit = space
+tab_width = 4
+
+[sqlfluff:rules]
+# --- CONFIGURATION DES RÈGLES ---
+
+# Majuscules pour les mots-clés (SELECT, FROM, etc.)
+# C'est la règle la plus commune en production pour la lisibilité
+capitalisation_policy = upper
+
+# On impose la virgule EN FIN de ligne (trailing comma)
+# Plus naturel pour la lecture que la virgule en début de ligne
+comma_style = trailing
+
+# On impose des alias explicites pour les colonnes (utiliser AS)
+# Bien : SELECT count(*) AS total | Pas bien : SELECT count(*) total
+aliasing_capitalisation_policy = upper
+object_references_capitalisation_policy = consistent
+
+# --- EXCEPTIONS (Pour éviter de trop frustrer l'équipe) ---
+
+[sqlfluff:rules:L010] # Capitalisation des mots-clés
+capitalisation_policy = upper
+
+[sqlfluff:rules:L011] # Aliasing explicite des tables (AS)
+aliasing_capitalisation_policy = upper
+
+[sqlfluff:rules:L034] # Ordre des colonnes dans le SELECT
+# On désactive parfois cette règle si on préfère un ordre logique métier 
+# plutôt qu'un ordre purement alphabétique.
