@@ -1,0 +1,84 @@
+name: Unified Data Pipeline CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  PYTHON_VERSION: "3.10"
+
+jobs:
+  # --- PARTIE 1 : VALIDATION (CI) ---
+  # Cette partie s'exécute pour vérifier la qualité du code
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4[cite: 4]
+
+      - name: Setup Python
+        uses: actions/setup-python@v5[cite: 4]
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}[cite: 5]
+          cache: 'pip'[cite: 4]
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          dbt deps
+
+      - name: Linting (Code Style)
+        run: pre-commit run --all-files[cite: 5]
+
+      - name: Unit Tests (Python)
+        run: pytest tests/[cite: 5]
+
+  # --- PARTIE 2 : DÉPLOIEMENT PRODUCTION (CD) ---
+  # Ne s'exécute que sur 'main' et SEULEMENT si quality-check réussit
+  deploy-production:
+    runs-on: ubuntu-latest
+    needs: quality-check[cite: 5]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production[cite: 4]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4[cite: 4]
+
+      - name: Setup Python
+        uses: actions/setup-python@v5[cite: 4]
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}[cite: 5]
+
+      - name: Install Production Dependencies
+        run: |
+          pip install dbt-duckdb
+          dbt deps
+
+      - name: Connection Test
+        run: dbt debug[cite: 4]
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.PROD_AWS_ACCESS_KEY }}[cite: 4]
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.PROD_AWS_SECRET_KEY }}[cite: 4]
+          DBT_PROD_DATABASE: ${{ secrets.PROD_DB_NAME }}[cite: 4]
+
+      - name: Execute & Test Pipeline (Build)
+        # La commande build garantit que si un test échoue, la suite s'arrête[cite: 4]
+        run: dbt build[cite: 4]
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.PROD_AWS_ACCESS_KEY }}[cite: 4]
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.PROD_AWS_SECRET_KEY }}[cite: 4]
+
+      - name: Generate and Deploy Docs
+        if: success()[cite: 4]
+        run: dbt docs generate[cite: 4]
+
+      - name: Publish to GitHub Pages
+        if: success()[cite: 4]
+        uses: peaceiris/actions-gh-pages@v3[cite: 4]
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}[cite: 4]
+          publish_dir: ./target[cite: 4]
+          publish_branch: gh-pages[cite: 4]
