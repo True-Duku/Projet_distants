@@ -67,3 +67,9 @@ Pipeline de données (end-to-end)
 - Préparation des tables métiers (gold) pour les dashboards et analyses
 - Mise en place de tests de qualité (dbt tests) et documentation technique
 - Support aux data analysts : correction de modèles, ajout de colonnes, optimisation des requêtes
+
+Site Github du projet :
+https://github.com/dataforgoodfr/14_PrixChangementClimatique
+
+Site final du projet :
+https://pcc.services.d4g.fr/
