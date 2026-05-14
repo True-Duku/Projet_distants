@@ -63,7 +63,7 @@ pour les statisticiens et les développeurs web afin de construire des visualisa
 Pipeline de données (end-to-end)
 - Ingestion et staging de données brutes (CSV, Excel) dans une base de données
 - Normalisation et nettoyage (modèles bronze) : harmonisation de schémas, typage, renommage, gestion des valeurs manquantes
-- Modélisation analytique (silver) : fusion multi‑annuelle, gestion de la temporalité, structuration pour les data analysts
+- Modélisation analytique (silver) : fusion, jointures, gestion des clef primaires, structuration pour les data analysts
 - Préparation des tables métiers (gold) pour les dashboards et analyses
 - Mise en place de tests de qualité (dbt tests) et documentation technique
 - Support aux data analysts : correction de modèles, ajout de colonnes, optimisation des requêtes
