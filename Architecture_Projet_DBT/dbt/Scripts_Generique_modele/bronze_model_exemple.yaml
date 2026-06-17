@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_communes_donnees # Le nom doit correspondre EXACTEMENT au nom de ton fichier .sql
+    description: "Table de staging qui normalise les données brutes des communes."
+    columns:
+      - name: id_technique
+        description: "Clé primaire unique générée après nettoyage."
+        tests:
+          - unique # Test natif dbt
+          - not_null # Test natif dbt
+
+      - name: date_evenement
+        description: "Date de l'événement castée proprement."
+        tests:
+          - not_null
+
+      - name: code_statut
+        description: "Code statut standardisé en majuscules."
+        tests:
+          - dbt_expectations.expect_column_values_to_be_in_set: # Test du package calogica
+              value_set: ['ACTIF', 'INACTIF', 'ARCHIVE']

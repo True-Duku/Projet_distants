@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_communes_dedoublonnees
+    description: "Données des communes filtrées pour ne garder que la version la plus récente."
+    columns:
+      - name: code_geo
+        description: "Code géographique de la commune."
+        tests:
+          - not_null
+      - name: annee
+        description: "Année de l'exercice budgétaire."
+        tests:
+          - not_null
+    # Test d'unicité combiné sur deux colonnes (grâce à dbt_utils que tu as installé !)
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - code_geo
+            - annee
+
+  - name: int_assemblage_tables
+    description: "Jointure sécurisée entre la Table A et la Table B."
+    columns:
+      - name: cle_unique
+        tests:
+          - unique
+          - not_null
+      - name: total_B
+        description: "Montant cumulé de la table B, mis à 0.00 si absent."
+        tests:
+          - not_null # Valide que ton COALESCE(b.valeur, 0) a bien fonctionné !
