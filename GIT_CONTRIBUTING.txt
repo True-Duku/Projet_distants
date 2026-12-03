@@ -1,0 +1,106 @@
+# Structure du projet
+
+```
+├── web/
+    ├── server/    # API et traitement des données (Python)
+    ├── src/       # Interface utilisateur
+```
+
+## Workflow de contribution
+
+### 0. **Paramétrer git**
+
+```bash
+git config --local pull.rebase merges
+git config --local rebase.autostash true
+```
+
+- `pull.rebase merges` applique vos commits locaux par-dessus le remote.
+- `rebase.autostash true` permet de stasher automatiquement vos changements locaux non commités avant de faire un pull/rebase, et de les réappliquer après. Cela évite les conflits liés à des changements locaux non commités lors du pull/rebase.
+
+### 1. **Créer une branche depuis** `**main**`
+Le projet utilise la branche `main` comme branche principale.
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b <type>/(<github-issue-id>/)?<description-courte>
+```
+
+Convention de nommage des branches :
+
+* `feat/github-issue-id/nom-feature` : nouvelle fonctionnalité
+* `fix/github-issue-id/nom-bug` : correction de bug
+* `docs/sujet` : documentation
+* `refactor/sujet` : refactoring de code
+* `chore/sujet` : tâche de maintenance
+
+Exemple : `feat/42/ajout-carte-meteo` ou `fix/67/erreur-chargement-donnees`
+
+### 2. **Faire des commits atomiques**
+
+Un commit atomique = une seule modification logique. Cela permet de :
+
+* Faciliter la relecture du code
+* Simplifier un éventuel rollback
+* Garder un historique clair
+
+```bash
+git add <fichiers-concernés>
+git commit -m "<type>(\(<github-issue-id>\))?: <description>"
+```
+
+Format des messages de commit :
+
+* `feat(42): ajoute le composant carte météo`
+* `fix(67): corrige l'affichage des températures négatives`
+* `docs: mise à jour installation`
+* `refactor(38): simplifie la logique de parsing`
+* `chore(99): met à jour les dépendances`
+
+### 3. **Pousser sa branche et créer une Pull Request (PR)**
+
+```bash
+git push origin <nom-de-ta-branche>
+```
+
+Puis sur GitHub, créer une PR vers `main` en :
+
+* Donnant un titre clair et descriptif
+* Remplissant le template de PR
+* Partager le lien de la PR sur Mattermost <lien à inclure>
+
+### 4. **Review de code**
+
+Une PR ne peut être mergée qu'après une review et une approbation.
+
+En tant que reviewer :
+
+* Vérifier que le code fonctionne et respecte les conventions du projet
+* Poser des questions si quelque chose n'est pas clair
+* Proposer des améliorations de manière constructive
+
+En tant qu'auteur :
+
+* Répondre aux commentaires
+* Effectuer les modifications demandées
+* Demander une nouvelle review si nécessaire
+
+### 5. **Merge avec squash commit**
+
+Une fois la PR approuvée, on merge en utilisant **"Squash and merge"** sur GitHub. Cela combine tous les commits de la branche en un seul commit sur `main`, ce qui garde un historique propre.
+
+## Bonnes pratiques
+
+* **Synchroniser régulièrement** sa branche avec `main` pour éviter les conflits :
+
+```bash
+git checkout main
+git pull origin main
+git checkout <ta-branche>
+git rebase main
+```
+
+* **Ne jamais pusher directement sur** `**main**`
+* **Garder ses PRs petites** : une PR = une fonctionnalité ou un fix. Les grosses PRs sont difficiles à relire
+* **Tester son code** avant de pousser
